@@ -146,8 +146,7 @@ Signed checkpoints and tokens are not kept. Under test keys they authorise nothi
   not touched.
 - **Not the bridge journal.** It is for adjudications, and a shadow answer is not one.
 - **`state/shadow/rightrail_shadow.jsonl`** (appended) and **`state/shadow/summary.json`** (replaced). `state/` holds
-  the journal already; the shadow files are local run output and are not committed (D12 asks whether to add them to
-  `.gitignore`, as the journal's files are).
+  the journal already; the shadow files are local run output, are listed in `.gitignore` (D12) and are not committed.
 - **RightRail's stores** and the epoch key files live in a scratch directory and are removed when the run ends (D5).
 
 ## 5. What it cannot show until the maintainer's side exists
@@ -229,9 +228,4 @@ It shows nothing about RightRail's claim intake, eligibility, real keys or real 
 | D10 | Question for the maintainer | Restated in full: **"Before a deployment exists, do you want a shadow run on the RightRail side at all, and if so which engine and which claim route should it use? Ours uses the pinned engine, test keys, hand-written feeds and requests built with your line encoder, bypassing your claim intake."** Added to the consolidated request as question 8 |
 
 | D11 | Epoch key files made by `keygen` | **Approved, scratch directory only.** The key files are never copied, logged or printed; the report after each run confirms they and the scratch directory are gone; if a failed run keeps the scratch directory, the report says so and gives the path. `SHADOW_ALLOW_SCRATCH_KEYGEN=1` is set for one run only |
-
-**Open:**
-
-| # | Decision | Recommendation |
-|---|---|---|
-| D12 | **`state/shadow/` in `.gitignore`**, as the journal's files are | Yes, so run output is never committed by accident. Until then the run's output is untracked and is not committed |
+| D12 | `state/shadow/` in `.gitignore` | **Yes (2026-12-03).** Added, as the journal's files are, so run output is never committed by accident |

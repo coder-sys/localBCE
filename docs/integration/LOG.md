@@ -653,3 +653,11 @@
   records; nothing under rightrail/, parked/ or the RightRail clone
   changed. It is a test-key run: it decided nothing and binds no one.
   Records are in state/shadow/ (untracked, not committed).
+- 2026-12-03: 45cbb214 (the shadow run) was pushed to
+  codex/rightrail-trunk-e5d0f36b on 2026-11-28 as a plain fast-forward
+  with the owner's approval, confirmed with ls-remote; the three CI jobs
+  on draft PR 10 passed (scripts/tests 130 ran on Linux and on Windows, 2
+  skips each: the two local-only tests). The run's records under
+  state/shadow/ were not committed. The owner decided D12 of
+  SHADOW_RUN_DESIGN.md: state/shadow/ is added to .gitignore so run output
+  is never committed by accident.
