@@ -661,3 +661,25 @@
   state/shadow/ were not committed. The owner decided D12 of
   SHADOW_RUN_DESIGN.md: state/shadow/ is added to .gitignore so run output
   is never committed by accident.
+- 2026-12-03: 0b369634 (ignore state/shadow/) was pushed to
+  codex/rightrail-trunk-e5d0f36b as a plain fast-forward with the owner's
+  approval, confirmed with ls-remote; the three CI jobs on draft PR 10
+  passed. The owner SENT the consolidated request to the RightRail
+  maintainer on 2026-12-03 (sent by the owner, not by Claude). As the
+  owner describes it, it holds: what works today (the shadow run); five
+  blocking questions (the engine's eligibility read, benefit level, the
+  links-file reading, malformed aid codes, the base commit); what each
+  remaining rule needs; and four smaller points (the two test fixes, the
+  timing test, the SQLite reference, a real shadow run). NOT YET SENT,
+  because they were not in that message: the three questions of
+  ELIG_EXTRACT_AND_WIRING_DESIGN.md D10 (whether a localBCE-side extract
+  writer is useful beyond tests; which claim route the maintainer
+  expects, an 837 or rows for requests_of; who owns the review outcome
+  and what a caller is told meanwhile) and the question of
+  SHADOW_RUN_DESIGN.md D10 (whether he wants a shadow run on the
+  RightRail side before a deployment exists, and with which engine and
+  claim route). That last one overlaps the sent message's smaller point
+  on a real shadow run but is not the same question: the sent message
+  asks what he would need from us to run against a real tenant setup;
+  whether he wants a shadow run on his side before a deployment exists
+  was not asked. No answer is recorded yet.
