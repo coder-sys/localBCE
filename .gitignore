@@ -22,5 +22,7 @@ parked/localbce/stark-engine/runtime-state/
 state/rightrail_offchain_ledger.jsonl
 state/rightrail_offchain_ledger.jsonl.lock
 state/rightrail_reconciliation_report.json
+# Shadow-run records (scripts/rightrail_shadow.py): local test-key run output, never committed.
+state/shadow/
 __pycache__/
 *.pyc
