@@ -8,3 +8,9 @@ blind-ledger/lib/openzeppelin-contracts/** text eol=lf
 
 # The frozen RightRail Gate rules v1 vectors are pinned by SHA-256 (tests/fixtures/rightrail_rules_v1.vectors.source.json).
 tests/fixtures/rightrail_rules_v1.vectors text eol=lf
+
+# The operating-plan review queue is compared byte for byte by
+# scripts/build_rightrail_operating_plan_review_queue.py --check. Keep LF on every checkout, including Windows
+# worktrees with core.autocrlf=true, where the check otherwise reports the files as stale.
+right-rail-integration/reports/operating_plan_review_queue_v1.jsonl text eol=lf
+right-rail-integration/reports/operating_plan_review_queue_summary_v1.json text eol=lf
