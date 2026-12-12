@@ -1,0 +1,5 @@
+{
+  "proof_execution_enabled": false,
+  "proof_backend": "none",
+  "rules_backend": "hardcoded_g1_g10"
+}

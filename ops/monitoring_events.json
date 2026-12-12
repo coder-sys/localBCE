@@ -1,0 +1,145 @@
+{
+  "schema_version": "blind_ledger_monitoring_events_v1",
+  "events": [
+    {
+      "source": "StarkBatchSettlement",
+      "name": "StarkBatchSubmitted",
+      "severity": "critical",
+      "required_fields": [
+        "batchId",
+        "nullifierRootBefore",
+        "nullifierRootAfter",
+        "dataAvailabilityRoot",
+        "encryptedClaimDataRoot",
+        "approvedAmountCents",
+        "paymentAmountCents"
+      ]
+    },
+    {
+      "source": "BatchClaimsRegistry",
+      "name": "NullifierRootAdvanced",
+      "severity": "critical",
+      "required_fields": [
+        "batchId",
+        "rootBefore",
+        "rootAfter"
+      ]
+    },
+    {
+      "source": "BatchClaimsRegistry",
+      "name": "RootApproved",
+      "severity": "warning",
+      "required_fields": [
+        "rootKind",
+        "root"
+      ]
+    },
+    {
+      "source": "KG",
+      "name": "rule_ratification_invalid",
+      "severity": "critical",
+      "required_fields": [
+        "candidate_id",
+        "reason"
+      ]
+    },
+    {
+      "source": "Ops",
+      "name": "production_readiness_failed",
+      "severity": "critical",
+      "required_fields": [
+        "blockers"
+      ]
+    },
+    {
+      "source": "StarkAttestationVerifierV2",
+      "name": "PolicyManifestHashUpdated",
+      "severity": "critical",
+      "required_fields": ["previousHash", "newHash", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "StarkAttestationVerifierV2",
+      "name": "RegistryAuthorizationUpdated",
+      "severity": "critical",
+      "required_fields": ["registry", "authorized", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "StarkAttestationVerifierV2",
+      "name": "AttestorUpdated",
+      "severity": "critical",
+      "required_fields": ["previousAttestor", "newAttestor", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "StarkClaimsRegistryV2",
+      "name": "StarkProofRejected",
+      "severity": "warning",
+      "required_fields": ["claimHash", "batchRoot", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "StarkClaimsRegistryV2",
+      "name": "NullifierRootAdvanced",
+      "severity": "critical",
+      "required_fields": ["rootBefore", "rootAfter", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "StarkGovernedV2",
+      "name": "PausedStateChanged",
+      "severity": "critical",
+      "required_fields": ["contract", "paused", "account", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "stark-engine",
+      "name": "settlement_journal_state_changed",
+      "severity": "info",
+      "required_fields": ["claim_hash", "batch_root", "status", "retry_count", "transaction_hash"]
+    },
+    {
+      "source": "stark-engine",
+      "name": "settlement_reorg_or_conflict",
+      "severity": "critical",
+      "required_fields": ["claim_hash", "transaction_hash", "expected_block_hash", "actual_block_hash"]
+    },
+    {
+      "source": "stark-engine",
+      "name": "external_attestation_signer_failure",
+      "severity": "critical",
+      "required_fields": ["request_id", "signer_backend", "key_id", "reason"]
+    },
+    {
+      "source": "Safe",
+      "name": "ExecutionSuccess",
+      "severity": "critical",
+      "required_fields": ["safe", "transactionHash", "safeTxHash", "nonce", "blockNumber"]
+    },
+    {
+      "source": "Safe",
+      "name": "ExecutionFailure",
+      "severity": "critical",
+      "required_fields": ["safe", "transactionHash", "safeTxHash", "nonce", "blockNumber"]
+    },
+    {
+      "source": "TimelockController",
+      "name": "CallScheduled",
+      "severity": "critical",
+      "required_fields": ["operationId", "target", "data", "delay", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "TimelockController",
+      "name": "CallExecuted",
+      "severity": "critical",
+      "required_fields": ["operationId", "target", "data", "transactionHash", "blockNumber"]
+    },
+    {
+      "source": "stark-sepolia-pilot",
+      "name": "pilot_gate_changed",
+      "severity": "warning",
+      "required_fields": ["gate", "previous", "current", "evidence_sha256", "source_commit"]
+    },
+    {
+      "source": "stark-sepolia-pilot",
+      "name": "pilot_reconciliation_completed",
+      "severity": "critical",
+      "required_fields": ["transactionHash", "claimHash", "batchRoot", "chainRoot", "localRoot", "finalizedBlock"]
+    }
+  ]
+}

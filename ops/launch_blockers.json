@@ -1,0 +1,77 @@
+{
+  "schema_version": "blind_ledger_launch_blockers_v1",
+  "blockers": [
+    {
+      "id": "LB-001",
+      "title": "Governed controlled-attestation STARK production approval",
+      "status": "parked",
+      "owner": "cryptography_engineering",
+      "external_required": true,
+      "release_track": "governed_stark_attested",
+      "blocks_governed_attested_pilot": true,
+      "exit_criteria": "Pinned local Winterfell proof generation and verification, governed attestation settlement, finalized reconciliation, and independent audit acceptance all pass.",
+      "parked_reason": "STARK and on-chain settlement are parked; RightRail is the base system (docs/integration/RIGHTRAIL_BASE_PLAN.md)."
+    },
+    {
+      "id": "LB-002",
+      "title": "External cryptographic security audit",
+      "status": "open",
+      "owner": "security_owner",
+      "external_required": true,
+      "exit_criteria": "Independent audit report closes or accepts all critical and high findings."
+    },
+    {
+      "id": "LB-003",
+      "title": "Human governance signer enrollment",
+      "status": "open",
+      "owner": "governance_owner",
+      "external_required": true,
+      "exit_criteria": "Multisig signers, recovery process, and timelock operations are tested with real authorized humans."
+    },
+    {
+      "id": "LB-004",
+      "title": "Production oracle data agreements",
+      "status": "open",
+      "owner": "operations_owner",
+      "external_required": true,
+      "exit_criteria": "Official source/API access, data-sharing agreements, and oracle signing keys are active and monitored."
+    },
+    {
+      "id": "LB-005",
+      "title": "Payment and compliance approval",
+      "status": "open",
+      "owner": "compliance_owner",
+      "external_required": true,
+      "exit_criteria": "Legal, compliance, and payment operations approve the exact pilot scope and settlement controls."
+    },
+    {
+      "id": "LB-006",
+      "title": "Sepolia Safe, timelock, and MPC signer activation",
+      "status": "parked",
+      "owner": "security_owner",
+      "external_required": true,
+      "exit_criteria": "The 2-of-3 Safe, 72-hour timelock, approved MPC key ID, recovery process, and signer monitoring are live and independently reviewed.",
+      "parked_reason": "STARK and on-chain settlement are parked; RightRail is the base system (docs/integration/RIGHTRAIL_BASE_PLAN.md)."
+    },
+    {
+      "id": "LB-007",
+      "title": "Finalized Sepolia canary settlements",
+      "status": "parked",
+      "owner": "release_owner",
+      "external_required": true,
+      "exit_criteria": "Approved and denied canaries finalize on Sepolia, reconciliation reports match chain and local roots, and rollback rehearsal succeeds.",
+      "parked_reason": "STARK and on-chain settlement are parked; RightRail is the base system (docs/integration/RIGHTRAIL_BASE_PLAN.md)."
+    },
+    {
+      "id": "LB-008",
+      "title": "Optional native Winterfell EVM verifier activation gates",
+      "status": "parked",
+      "owner": "cryptography_engineering",
+      "external_required": true,
+      "release_track": "native_evm_winterfell",
+      "blocks_governed_attested_pilot": false,
+      "exit_criteria": "Transcript and FRI parity, EIP-170 bytecode, gas below half the target block limit, adversarial vectors, and independent cryptographic and Solidity audits all pass.",
+      "parked_reason": "STARK and on-chain settlement are parked; RightRail is the base system (docs/integration/RIGHTRAIL_BASE_PLAN.md)."
+    }
+  ]
+}

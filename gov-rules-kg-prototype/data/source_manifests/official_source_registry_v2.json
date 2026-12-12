@@ -1,0 +1,18 @@
+{
+  "schema_version": "localbce-official-source-registry-v2",
+  "registry_id": "official-51-programs-federal-first-state-seeds-v2",
+  "jurisdiction": "mixed",
+  "expansion_policy": "federal_first_with_reviewed_state_discovery_seeds",
+  "official_sources_only": true,
+  "source_pack_path": "official_source_pack.json",
+  "source_pack_sha256": "7d1e6ca1977018e3b7926f6985952b166db8466a065b534aa3742240a061752d",
+  "source_entrypoints": 128,
+  "programs": 51,
+  "target_unique_grounded_candidates": 600000,
+  "release_milestones": [5100, 51000, 600000],
+  "quota_policy": "balanced_primary_program_assignment_difference_at_most_one",
+  "cross_program_links_count_toward_primary_program_only": true,
+  "source_scarcity_must_be_reported": true,
+  "runtime_activation": false,
+  "proof_binding": false
+}

@@ -1,0 +1,315 @@
+name = "RightRail"
+version = "0.1.0"
+defaultTargets = ["BlindLedger", "blind_financial_axioms", "gate_vectors", "gate_axioms", "gate_rules", "gate_rules_crashtest", "gate_engine", "gate_verify"]
+
+# One Lake workspace (Constitution IX.1).  `BlindLedger` holds the financial
+# correction transition, the gate and the shared `BlindLedger.Sha3`.
+# `blind_financial_axioms` is a library, not an executable, and a default target:
+# a plain `lake build` compiles every proof the semantic assurance gate checks
+# (`CorrectionTransition.Theorems`, the codec laws) and prints their axioms
+# without generating or linking any native code.  The gate refuses a pinned
+# executable whose import closure holds a Theorems, KAT, Vectors, CodecLaws or
+# *Check module, or a `#print axioms` / `#guard_msgs` command
+# (`lean/tools/semantic_assurance_gate.py`).  Theorem statements that live in
+# the closure itself, such as `CorrectionTransition.Transition`, stay.
+# Parked, not built: the State kernel (`parked/state_clearance/lean`), the retired
+# Semantic kernel (`parked/lean_retired_kernel`) and the unbuilt Kernel-series/System
+# modules (`parked/lean_unbuilt`).
+
+[[lean_lib]]
+name = "BlindLedger"
+
+[[lean_exe]]
+name = "blind_financial"
+root = "BlindLedger.Financial.Cli"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# The long-lived evaluator worker: one BLFIN02 frame in, one outcome out.
+[[lean_exe]]
+name = "blind_financial_worker"
+root = "BlindLedger.Financial.WorkerCli"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# The obligations shard: apply commands, write their records, check the records.
+[[lean_exe]]
+name = "obligations_shard"
+root = "BlindLedger.Gate.Obligations.Main"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_lib]]
+name = "blind_financial_axioms"
+roots = ["BlindLedger.Financial.AxiomCheck", "BlindLedger.Financial.CoreTheoremsCheck"]
+
+# Payment gate formats (D1): `gate_vectors` checks tests/gate_vectors against
+# BlindLedger.Gate.Spec; `gate_axioms` (a library) builds the gate theorems and
+# pins their dependencies.  Both are default targets.
+[[lean_exe]]
+name = "gate_vectors"
+root = "BlindLedger.Gate.Vectors"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_lib]]
+name = "gate_axioms"
+roots = ["BlindLedger.Gate.AxiomCheck"]
+
+# The binary request and answer frames (conformance/FRAME_V1.md): statements, not yet proved; not imported by any exe.
+[[lean_lib]]
+name = "frame_statements"
+roots = ["BlindLedger.Gate.Frame.Spec", "BlindLedger.Gate.Frame.Fast", "BlindLedger.Gate.Frame.Answer"]
+
+# Test-only: Lean-encoded request bytes for tests/test_wire_vectors.py (the Python encoders must match); not pinned.
+[[lean_exe]]
+name = "wire_vectors"
+root = "BlindLedger.Financial.WireVectors"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only: runs tests/gate_rules/*.vectors through the gate rules; never a payment path.
+[[lean_exe]]
+name = "gate_rules"
+root = "BlindLedger.Gate.Rules.RulesShip"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: gate_rules with a commit killed at the point RR_FLAT_CRASH names (tests/test_flat_worker.py).
+[[lean_exe]]
+name = "gate_rules_crashtest"
+root = "BlindLedger.Gate.Rules.RulesCrashtest"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# The resident one-process gate (Engine.OneProc): rules frames and PUBLISH checks in one long-lived process per shard.
+[[lean_exe]]
+name = "gate_engine"
+root = "BlindLedger.Gate.Engine.EngineMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Engine v3 decision path on rows files (gate path design step 1): the engine's pipe over `Hist`; not pinned.
+[[lean_exe]]
+name = "gate_hist3"
+root = "BlindLedger.Gate.Engine3.HMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# The byte request decoder against the list decoder on frames from a file (tests/test_decode_fuzz.py); not pinned.
+[[lean_exe]]
+name = "decode_fuzz"
+root = "BlindLedger.Gate.Engine3.DecodeFuzz"
+
+# The engine v3 verifier (ENGINE_V3.md section 10): checks the rows files and log of gate_hist3; not pinned.
+[[lean_exe]]
+name = "gate_verify3"
+root = "BlindLedger.Gate.Engine3.VerifyMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only: panics or writes stderr on request; tests/test_lean_worker_panic.py.
+[[lean_exe]]
+name = "panic_probe"
+root = "BlindLedger.Financial.PanicProbe"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# The pinned signer self-check (artifacts/gate-verify): one checkpoint against one root key, exit 0 only on ACCEPT.
+# The payer's verifier is not built; this is its Lean model run once per signature before it leaves the gate.
+[[lean_exe]]
+name = "gate_verify"
+root = "BlindLedger.Gate.VerifyCli"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: admits signed rule sets in order and selects by date and known time (tests/test_ruleset_admission.py).
+[[lean_exe]]
+name = "ruleset_admit"
+root = "BlindLedger.Gate.RuleSet.AdmitCli"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: times the engine's directory insert and checks it against the model.
+[[lean_exe]]
+name = "engine3_bench"
+root = "BlindLedger.Gate.Engine3.Bench"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned and in no pin list: the cost floor of one obligations command (one-store design 16.3).
+[[lean_exe]]
+name = "obligations_cost"
+root = "BlindLedger.Gate.ObligationsCost"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: tests of the checker's tagged rows file and its key file (VStore).
+[[lean_exe]]
+name = "vstore_check"
+root = "BlindLedger.Gate.Engine3.VStoreCheck"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: the model run's comparison of an answer with the spec's leaves catches a wrong leaf.
+[[lean_exe]]
+name = "leaf_check"
+root = "BlindLedger.Gate.Engine3.LeafCheck"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: checks the rows file (append, fetch, torn-tail cut) in an empty directory.
+[[lean_exe]]
+name = "rows_test"
+root = "BlindLedger.Gate.Engine3.RowsFileTest"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# Test-only, never pinned: times the decision step alone on in-memory history and checks the fixed-row decider against it.
+[[lean_exe]]
+name = "decide_bench"
+root = "BlindLedger.Gate.Flat.DecideBench"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+# `RulesMain` embeds a hash of the files it names with `include_str`, which Lake does not track.  It sits in its own library
+# (listed after `BlindLedger`: Lake gives a module to the last library that claims it) that needs each embedded file Lean does not import
+# for it, so editing one rebuilds the module and the runner and the printed hash always matches a fresh build of the tree.
+# tests/test_gate_rules_vectors.py checks that every embedded file is imported or declared here.
+[[lean_lib]]
+name = "gate_rules_main"
+roots = ["BlindLedger.Gate.Rules.RulesMain"]
+needs = ["embed_RulesShip", "embed_OneProc", "embed_MlDsa87", "embed_Payer", "embed_Producer", "embed_Verify", "embed_Batch", "embed_PublishSpec", "embed_Cosign_Codec", "embed_Cosign_Chain", "embed_Cosign_Verify", "embed_Cosign_Link", "embed_Cosign_Install", "embed_Flat_Bin", "embed_Sha3Lanes", "embed_Sha3Fused", "embed_Flat_Chunk", "embed_Flat_ChunkIo", "embed_Flat_Io", "embed_Flat_Model", "embed_Flat_Store", "embed_Flat_StoreLog", "embed_Flat_StoreTombs", "embed_Flat_Worker", "embed_Frame_Fast", "embed_Frame_Spec", "embed_OnepIndex", "embed_lakefile", "embed_lean-toolchain"]
+
+[[input_file]]
+name = "embed_RulesShip"
+path = "BlindLedger/Gate/Rules/RulesShip.lean"
+text = true
+
+[[input_file]]
+name = "embed_OneProc"
+path = "BlindLedger/Gate/Engine/OneProc.lean"
+text = true
+
+[[input_file]]
+name = "embed_MlDsa87"
+path = "BlindLedger/Gate/MlDsa87.lean"
+text = true
+
+[[input_file]]
+name = "embed_Payer"
+path = "BlindLedger/Gate/Payer.lean"
+text = true
+
+[[input_file]]
+name = "embed_PublishSpec"
+path = "BlindLedger/Gate/PublishSpec.lean"
+text = true
+
+[[input_file]]
+name = "embed_Cosign_Codec"
+path = "BlindLedger/Gate/Cosign/Codec.lean"
+text = true
+
+[[input_file]]
+name = "embed_Cosign_Chain"
+path = "BlindLedger/Gate/Cosign/Chain.lean"
+text = true
+
+[[input_file]]
+name = "embed_Cosign_Verify"
+path = "BlindLedger/Gate/Cosign/Verify.lean"
+text = true
+
+[[input_file]]
+name = "embed_Cosign_Link"
+path = "BlindLedger/Gate/Cosign/Link.lean"
+text = true
+
+[[input_file]]
+name = "embed_Cosign_Install"
+path = "BlindLedger/Gate/Cosign/Install.lean"
+text = true
+
+[[input_file]]
+name = "embed_Producer"
+path = "BlindLedger/Gate/Producer.lean"
+text = true
+
+[[input_file]]
+name = "embed_Verify"
+path = "BlindLedger/Gate/Verify.lean"
+text = true
+
+[[input_file]]
+name = "embed_Batch"
+path = "BlindLedger/Gate/Batch.lean"
+text = true
+
+[[input_file]]
+name = "embed_lakefile"
+path = "lakefile.toml"
+text = true
+
+[[input_file]]
+name = "embed_lean-toolchain"
+path = "lean-toolchain"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Bin"
+path = "BlindLedger/Gate/Flat/Bin.lean"
+text = true
+
+[[input_file]]
+name = "embed_Sha3Lanes"
+path = "BlindLedger/Sha3Lanes.lean"
+text = true
+
+[[input_file]]
+name = "embed_Sha3Fused"
+path = "BlindLedger/Gate/Engine3/Sha3Fused.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Chunk"
+path = "BlindLedger/Gate/Flat/Chunk.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_ChunkIo"
+path = "BlindLedger/Gate/Flat/ChunkIo.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Io"
+path = "BlindLedger/Gate/Flat/Io.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Model"
+path = "BlindLedger/Gate/Flat/Model.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Store"
+path = "BlindLedger/Gate/Flat/Store.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_StoreLog"
+path = "BlindLedger/Gate/Flat/StoreLog.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_StoreTombs"
+path = "BlindLedger/Gate/Flat/StoreTombs.lean"
+text = true
+
+[[input_file]]
+name = "embed_Flat_Worker"
+path = "BlindLedger/Gate/Flat/Worker.lean"
+text = true
+
+[[input_file]]
+name = "embed_Frame_Fast"
+path = "BlindLedger/Gate/Frame/Fast.lean"
+text = true
+
+[[input_file]]
+name = "embed_Frame_Spec"
+path = "BlindLedger/Gate/Frame/Spec.lean"
+text = true
+
+[[input_file]]
+name = "embed_OnepIndex"
+path = "BlindLedger/Gate/OnepIndex.lean"
+text = true
+
+# The fast X12 reader: bytes in, a flat read out (BlindLedger/X12/Main.lean says how to run it; tested by
+# tests/test_x12_stream.py).  Not pinned yet.
+[[lean_exe]]
+name = "x12_read"
+root = "BlindLedger.X12.Main"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]

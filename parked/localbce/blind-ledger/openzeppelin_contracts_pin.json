@@ -1,0 +1,8 @@
+{
+  "schema_version": "localbce-openzeppelin-contracts-pin-v1",
+  "upstream": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+  "tag": "v5.6.1",
+  "package_version": "5.6.1",
+  "vendored_path": "blind-ledger/lib/openzeppelin-contracts",
+  "aggregate_sha256": "8f607b7589a52c9e39ffa23c4304850fdcb044954aff036c9faa8b9ff4c00818"
+}

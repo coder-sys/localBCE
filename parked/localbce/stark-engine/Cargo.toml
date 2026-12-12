@@ -1,0 +1,136 @@
+[package]
+name = "stark-engine"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+production-air = []
+production-air-winterfell = ["production-air", "dep:winterfell"]
+real-prover-adapter = []
+winterfell-poc = ["dep:blind-ledger-stark"]
+
+[dependencies]
+blind-ledger-stark = { path = "../blind-ledger-app-layer/zk-stark", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sha3 = "0.10"
+secp256k1 = { version = "0.31", features = ["recovery"] }
+wait-timeout = "0.2"
+winterfell = { version = "0.13.1", optional = true }
+
+[[bin]]
+name = "generate_bridge_backed_winterfell_proof_evidence"
+path = "src/bin/generate_bridge_backed_winterfell_proof_evidence.rs"
+required-features = ["winterfell-poc"]
+
+[[bin]]
+name = "generate_production_stark_proof_artifact"
+path = "src/bin/generate_production_stark_proof_artifact.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_stark_proof_artifact"
+path = "src/bin/validate_production_stark_proof_artifact.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_stark_verifier_handoff"
+path = "src/bin/generate_production_stark_verifier_handoff.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_stark_verifier_handoff"
+path = "src/bin/validate_production_stark_verifier_handoff.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_claim_source_root"
+path = "src/bin/generate_production_claim_source_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_claim_source_root"
+path = "src/bin/validate_production_claim_source_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_oracle_facts_root"
+path = "src/bin/generate_production_oracle_facts_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_oracle_facts_root"
+path = "src/bin/validate_production_oracle_facts_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_fee_schedule_root"
+path = "src/bin/generate_production_fee_schedule_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_fee_schedule_root"
+path = "src/bin/validate_production_fee_schedule_root.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_nullifier_root_transition"
+path = "src/bin/generate_production_nullifier_root_transition.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_nullifier_root_transition"
+path = "src/bin/validate_production_nullifier_root_transition.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "initialize_production_nullifier_state"
+path = "src/bin/initialize_production_nullifier_state.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "prepare_production_nullifier_transition"
+path = "src/bin/prepare_production_nullifier_transition.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "apply_production_nullifier_transition"
+path = "src/bin/apply_production_nullifier_transition.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_production_stark_attestation_envelope"
+path = "src/bin/generate_production_stark_attestation_envelope.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_production_stark_attestation_envelope"
+path = "src/bin/validate_production_stark_attestation_envelope.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "execute_production_stark_settlement"
+path = "src/bin/execute_production_stark_settlement.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "reconcile_production_stark_settlement"
+path = "src/bin/reconcile_production_stark_settlement.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_external_attestation_signer"
+path = "src/bin/validate_external_attestation_signer.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "generate_native_verifier_vectors"
+path = "src/bin/generate_native_verifier_vectors.rs"
+required-features = ["production-air-winterfell"]
+
+[[bin]]
+name = "validate_native_verifier_vectors"
+path = "src/bin/validate_native_verifier_vectors.rs"
+required-features = ["production-air-winterfell"]

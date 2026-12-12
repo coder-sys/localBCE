@@ -1,0 +1,16 @@
+gov-rules-kg-prototype/data/source_manifests/official_source_pack.json whitespace=cr-at-eol
+
+# Vendored OpenZeppelin sources are hashed byte-for-byte (openzeppelin_contracts_pin.json).
+# Keep LF on every checkout, including Windows runners with core.autocrlf=true. They are parked
+# under parked/localbce/blind-ledger/; the old path stays listed in case the code is revived there.
+parked/localbce/blind-ledger/lib/openzeppelin-contracts/** text eol=lf
+blind-ledger/lib/openzeppelin-contracts/** text eol=lf
+
+# The frozen RightRail Gate rules v1 vectors are pinned by SHA-256 (tests/fixtures/rightrail_rules_v1.vectors.source.json).
+tests/fixtures/rightrail_rules_v1.vectors text eol=lf
+
+# The operating-plan review queue is compared byte for byte by
+# scripts/build_rightrail_operating_plan_review_queue.py --check. Keep LF on every checkout, including Windows
+# worktrees with core.autocrlf=true, where the check otherwise reports the files as stale.
+right-rail-integration/reports/operating_plan_review_queue_v1.jsonl text eol=lf
+right-rail-integration/reports/operating_plan_review_queue_summary_v1.json text eol=lf
